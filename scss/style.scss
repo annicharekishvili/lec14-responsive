@@ -1,0 +1,136 @@
+@use "reset";
+@import "variables";
+@import "mixins";
+
+.container {
+  @include container;
+}
+
+header {
+  padding: 30px 0;
+
+  nav {
+    @include flex-container($justify: space-between, $items: center);
+    ul {
+      @include flex-container($gap: 50px);
+
+      li {
+        a {
+          color: $secondary-text-color;
+          font-family: $main-font;
+          font-size: 17px;
+          font-weight: 400;
+        }
+      }
+
+      @media only screen and (max-width: 750px) {
+        display: none;
+      }
+    }
+
+    .lines {
+      font-size: 40px;
+      display: none;
+
+      @media only screen and (max-width: 750px) {
+        display: block;
+      }
+    }
+  }
+}
+
+section {
+  margin-bottom: 100px;
+  .banner {
+    background-image: url("../images/banner.jpg");
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 606px;
+    color: white;
+    font-family: $main-font;
+
+    @include flex-container(
+      $justify: center,
+      $items: center,
+      $direction: column,
+      $gap: 30px
+    );
+
+    h1 {
+      font-size: 79px;
+      font-weight: 700;
+
+      @media only screen and (max-width: 750px) {
+        font-size: 60px;
+      }
+
+      @media only screen and (max-width: 520px) {
+        font-size: 40px;
+      }
+    }
+
+    h5 {
+      font-size: 19px;
+      font-weight: 400;
+
+      @media only screen and (max-width: 520px) {
+        font-size: 15px;
+      }
+    }
+  }
+}
+
+footer {
+  background-color: $footer-bg-color;
+  width: 100%;
+  padding: 50px 0;
+
+  .flex {
+    @include flex-container($justify: space-between);
+    .left {
+      @include flex-container($gap: 50px);
+      .links {
+        @include flex-container($gap: 50px);
+
+        .list {
+          // &:not(:last-child) {
+          //   width: 70px;
+          //   p {
+          //     color: $secondary-text-color;
+          //   }
+          // }
+
+          p {
+            color: $secondary-text-color;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: $main-font;
+            margin-bottom: 14px;
+          }
+        }
+
+        @media only screen and (max-width: 480px) {
+          @include flex-container($gap: 15px, $direction: column);
+        }
+      }
+
+      .desc {
+        p {
+          font-size: 14px;
+          font-weight: 500;
+          font-family: $main-font;
+          margin-bottom: 14px;
+          color: white;
+        }
+      }
+
+      @media only screen and (max-width: 900px) {
+        @include flex-container($gap: 15px, $direction: column);
+      }
+    }
+  }
+}
+
+// @import "media";
